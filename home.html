@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awsome Lined CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Linked Bootstrap File CSS -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Linked Bootstrap File JS -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <!-- Linked Maim Style Sheet -->
+    <link rel="stylesheet" href="styles/home.css">
+    <!-- Linked Axios File -->
+    <script src="node_modules/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Tarmeez</title>
+</head>
+
+<body>
+    <!-- Modal To Create New Post Start -->
+    <div class="modal fade" id="create-new-post" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Create New Post</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <input type="hidden" name="edit" value="" id="changeModalFun">
+                    <!-- Post Title -->
+                    <div class="mb-3">
+                        <label for="postTitle" class="form-label">Post Title</label>
+                        <input type="text" class="form-control" id="postTitle" name="title"
+                            placeholder="Enter post title" required>
+                    </div>
+
+                    <!-- Post Body -->
+                    <div class="mb-3">
+                        <label for="postBody" class="form-label">Post Body</label>
+                        <textarea class="form-control" id="postBody" name="body" rows="4"
+                            placeholder="Write your post content here..." required></textarea>
+                    </div>
+
+                    <!-- Post Image -->
+                    <div class="mb-3">
+                        <label for="postImage" class="form-label">Post Image</label>
+                        <input type="file" class="form-control" id="postImage" name="image" accept="image/*">
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="postForm" class="btn btn-primary"
+                        onclick="createNewPost()" id="submit-request">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal To Create New Post End -->
+    <div class="container position-relative" id="create-post">
+        <i class="fa-solid fa-plus add-new-post bg-primary shadow" onclick="addNewPostBtnClicked()"></i>
+    </div>
+    <div class="main">
+        <div class="container">
+            <div class="row">
+                <div class="col-9 mx-auto">
+                    <div class="header mb-4">
+                        <nav class="navbar navbar-expand-lg bg-body-tertiary shadow rounded-bottom">
+                            <div class="container-fluid">
+                                <a class="navbar-brand" href="#">Tarmeez</a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                                    aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                    <ul class="navbar-nav">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="Profile.html">Profile</a>
+                                        </li>
+                                    </ul>
+                                    <div class="login-btns d-flex flex-fill justify-content-end gap-3" id="login-btns">
+                                        <a type="button" class="btn btn-outline-success" href="login.html">Login</a>
+                                        <a type="button" class="btn btn-outline-success"
+                                            href="register.html">Register</a>
+                                    </div>
+                                    <div class="logout-btns d-flex flex-fill justify-content-end align-items-center gap-3"
+                                        id="logout-btns">
+                                        <img src="" class="rounded-circle" id="user-image">
+                                        <h6 id="login-name" class="mb-0"></h6>
+                                        <a type="button" class="btn btn-outline-danger"
+                                            onclick="handleLogout()">Logout</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="body">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Linked Main Script File -->
+    <script src="scripts/home.js"></script>
+    <script src="scripts/mainLogic.js"></script>
+</body>
+
+</html>

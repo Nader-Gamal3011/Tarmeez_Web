@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awsome Lined CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Linked Bootstrap File CSS -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!-- Linked Bootstrap File JS -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <!-- Linked Maim Style Sheet -->
+    <link rel="stylesheet" href="styles/home.css">
+    <!-- Linked Axios File -->
+    <script src="node_modules/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Tarmeez</title>
+    <style>
+        .display-comments {
+            margin-top: 20px;
+            background-color: #052251;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .comment {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #eee;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .comment:hover {
+            transform: translateY(-3px);
+        }
+
+        .header-comment {
+            margin-bottom: 10px;
+        }
+
+        .header-comment .img {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-comment .img img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+
+        .username {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .time {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .body p {
+            margin: 0;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modal To Create New Post Start -->
+    <div class="modal fade" id="create-new-post" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Create New Post</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body">
+                    <!-- Post Title -->
+                    <div class="mb-3">
+                        <label for="postTitle" class="form-label">Post Title</label>
+                        <input type="text" class="form-control" id="postTitle" name="title"
+                            placeholder="Enter post title" required>
+                    </div>
+
+                    <!-- Post Body -->
+                    <div class="mb-3">
+                        <label for="postBody" class="form-label">Post Body</label>
+                        <textarea class="form-control" id="postBody" name="body" rows="4"
+                            placeholder="Write your post content here..." required></textarea>
+                    </div>
+
+                    <!-- Post Image -->
+                    <div class="mb-3">
+                        <label for="postImage" class="form-label">Post Image</label>
+                        <input type="file" class="form-control" id="postImage" name="image" accept="image/*">
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="postForm" class="btn btn-primary"
+                        onclick="createNewPost()">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="container">
+            <div class="row">
+                <div class="col-9 mx-auto">
+                    <div class="header mb-4">
+                        <nav class="navbar navbar-expand-lg bg-body-tertiary shadow rounded-bottom">
+                            <div class="container-fluid">
+                                <a class="navbar-brand" href="#">Tarmeez</a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                                    aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                    <ul class="navbar-nav">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#">Profile</a>
+                                        </li>
+                                    </ul>
+                                    <div class="login-btns d-flex flex-fill justify-content-end gap-3" id="login-btns">
+                                        <a type="button" class="btn btn-outline-success" href="login.html">Login</a>
+                                        <a type="button" class="btn btn-outline-success"
+                                            href="register.html">Register</a>
+                                    </div>
+                                    <div class="logout-btns d-flex flex-fill justify-content-end align-items-center gap-3"
+                                        id="logout-btns">
+                                        <img src="" class="rounded-circle" id="user-image">
+                                        <h6 id="login-name" class="mb-0"></h6>
+                                        <a type="button" class="btn btn-outline-danger"
+                                            onclick="handleLogout()">Logout</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="body">
+
+                    </div>
+                    <div class="display-comments" id="display-comments">
+                        <div class="addcomment my-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control me-3 rounded" id="comment" name="comment"
+                                    placeholder="Add Your Comment">
+                                <button class="btn btn-primary rounded" type="button"
+                                    onclick="createNewComment()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <script src="scripts/mainLogic.js"></script>
+        <script>
+
+            let body_cards = document.querySelector(".body");
+            let cooments_body = document.getElementById("display-comments");
+
+            setUI();
+
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id");
+
+            axios.get(`https://tarmeezacademy.com/api/v1/posts/${id}`)
+                .then((response) => {
+                    body_cards.innerHTML = "";
+                    const post = response.data.data;
+                    fillPost(post);
+                    const comments = response.data.data.comments;
+                    comments.forEach((comment) => {
+                        displayComments(comment);
+                    })
+                })
+                .catch((error) => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error In Load Your Data',
+                        text: error.response?.data?.message,
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: 'OK'
+                    });
+                });
+
+
+
+            // Function to fill the post to clicked
+            function fillPost(post) {
+                let profileImage = (typeof post.author.profile_image === "string" && post.author.profile_image.trim() !== "")
+                    ? post.author.profile_image
+                    : "images/avatar.avif";
+
+                let postImage = (typeof post.image === "string" && post.image.trim() !== "")
+                    ? post.image
+                    : "images/pexels.jpg";
+
+                let postTitle = (typeof post.title === "string" && post.title.trim() !== "")
+                    ? post.title
+                    : "Untitled Post";
+
+                let postBody = (typeof post.body === "string" && post.body.trim() !== "")
+                    ? post.body
+                    : "No content available.";
+
+                let card = `
+                <div class="card shadow mb-3" style="cursor:pointer" onclick="displayPostDetails(${post.id})">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <div class = "d-flex align-items-center gap-3">
+                            <img src="${profileImage}" class="rounded-circle">
+                            <h6>${post.author.username}</h6>
+                        </div>
+                        </div>
+                        <div class="card-body">
+                            <img src="${postImage}" class="w-100">
+                            <span class="just-time">${post.created_at}</span>
+                            <h5 class="card-title">${postTitle}</h5>
+                            <p class="card-text pb-3">${postBody}</p>
+                        </div>
+                        <div class="footer-card d-flex align-items-center gap-1">
+                            <i class="fa-solid fa-pen"></i>
+                            <h6>(${post.comments_count}) comments</h6>
+                        </div>
+                    </div>
+                `;
+                body_cards.insertAdjacentHTML("beforeend", card);
+            }
+            function displayComments(comment) {
+                let profileImage = (typeof comment.author.profile_image === "string" && comment.author.profile_image.trim() !== "")
+                    ? comment.author.profile_image
+                    : "images/avatar.avif";
+                let username = comment.author.username;
+                let commentBody = `
+                        <div class="comment">
+                            <div class="header-comment">
+                                <div class="img">
+                                    <img src="${profileImage}" alt="User Avatar">
+                                    <span class="username">${username}</span>
+                                </div>
+                            </div>
+                            <div class="body">
+                                <p>${comment.body}</p>
+                            </div>
+                        </div>
+                    `
+                cooments_body.insertAdjacentHTML("afterbegin", commentBody)
+            }
+
+            function createNewComment() {
+                const commentValue = document.getElementById("comment").value.trim();
+                if (!commentValue) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Empty Comment',
+                        text: 'Please write something before sending.',
+                    });
+                    return;
+                }
+
+                const token = localStorage.getItem("token");
+                const body = { body: commentValue };
+
+                axios.post(`https://tarmeezacademy.com/api/v1/posts/${id}/comments`, body, {
+                    headers: {
+                        "Accept": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                }).then((response) => {
+                    const comment = response.data.data;
+                    console.log(comment)
+
+                    displayComments(comment);
+
+                    document.getElementById("comment").value = "";
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Comment Added',
+                        text: 'Your comment has been added successfully.',
+                    });
+                }).catch((error) => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: error.response?.data?.message || 'Something went wrong.',
+                    });
+                });
+            }
+        </script>
+</body>
+
+</html>
