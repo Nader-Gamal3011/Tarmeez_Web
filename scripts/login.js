@@ -26,7 +26,7 @@ login_form.addEventListener("submit", (e) => {
             }).then(() => {
                 localStorage.setItem("token", response.data.token);
                 localStorage.setItem("user", JSON.stringify(response.data.user));
-                window.location.href = "home.html";
+                window.location.href = "index.html";
             });
         })
         .catch((error) => {
