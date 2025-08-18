@@ -192,7 +192,7 @@ function closeModal(id) {
 
 
 function displayPostDetails(id) {
-    window.location.href = `postdetails.html?id=${id}`;
+    window.location.href = `postDetails.html?id=${id}`;
 }
 
 
