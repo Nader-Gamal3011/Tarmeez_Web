@@ -196,6 +196,20 @@
 </head>
 
 <body>
+     <div class="loaders"
+        style="position: fixed; z-index: 99999999999; left: 50%;top: 50%; transform: translate(-50%, -50%);background-color: rgba(128, 128, 128, 0.525);border-radius: 20px;"
+        id="loaders">
+        <div class="lds-roller">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
     <div class="main">
         <div class="container">
             <div class="row">
@@ -240,24 +254,6 @@
                             </div>
                         </div>
                         <div class="posts" id="userPostsInfo">
-                            <div class="card shadow mb-3">
-                                <div class="card-header d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <img src="images/avatar.avif" class="rounded-circle">
-                                        <h6>Nader2003</h6>
-                                    </div>
-                                </div>
-                                <div class="card-body">
-                                    <img src="${postImage}" class="w-100">
-                                    <span class="just-time">${post.created_at}</span>
-                                    <h5 class="card-title">${postTitle}</h5>
-                                    <p class="card-text pb-3">${postBody}</p>
-                                </div>
-                                <div class="footer-card d-flex align-items-center gap-1">
-                                    <i class="fa-solid fa-pen"></i>
-                                    <h6>(${post.comments_count}) comments</h6>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -306,8 +302,8 @@
 
             displayUserInfo(id);
             displayUserPosts(id, currentPage);
-
-            function displayUserInfo(id) {
+ function displayUserInfo(id) {
+                displayLoader(true)
                 axios.get(`https://tarmeezacademy.com/api/v1/users/${id}`).then((Response) => {
                     const user = Response.data.data;
                     let profileImage = (user.profile_image.trim())
@@ -341,10 +337,13 @@
                     userInfo.innerHTML = card;
                 }).catch((error) => {
                     console.log(error);
+                }).finally(() => {
+                    displayLoader(false)
                 });
             }
 
             function displayUserPosts(id, page = 1) {
+                displayLoader(true)
                 return axios.get(`https://tarmeezacademy.com/api/v1/users/${id}/posts?limit=20&page=${page}`)
                     .then((res) => {
                         const data = res.data.data;
@@ -424,7 +423,9 @@
                             confirmButtonColor: '#d33',
                             confirmButtonText: 'OK'
                         });
-                    });
+                    }).finally(() => {
+                    displayLoader(false)
+                });
             }
         </script>
 </body>
