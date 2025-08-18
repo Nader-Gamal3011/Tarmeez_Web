@@ -299,3 +299,11 @@ function deletePostBtnClicked(postId) {
 function displayUserInfo(userId) {
     window.location.href = `Profile.html?id=${userId}`;
 }
+function displayLoader(show = true) {
+    const loader = document.getElementById("loaders");
+    if (show) {
+        loader.style.display = "block"
+    } else {
+        loader.style.display = "none"
+    }
+}
