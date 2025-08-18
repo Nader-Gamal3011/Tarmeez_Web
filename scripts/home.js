@@ -34,6 +34,7 @@ window.addEventListener("scroll", () => {
 let body_cards = document.querySelector(".body");
 
 function displayPosts(url, page = 1) {
+    displayLoader(true)
     return axios.get(`${url}?limit=20&page=${page}`)
         .then((res) => {
             const data = res.data.data;
@@ -107,9 +108,10 @@ function displayPosts(url, page = 1) {
                 confirmButtonColor: '#d33',
                 confirmButtonText: 'OK'
             });
+        }).finally(() => {
+            displayLoader(false);
         });
 }
-
 
 document.addEventListener("DOMContentLoaded", () => {
     setUI();
