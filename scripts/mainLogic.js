@@ -58,5 +58,12 @@ function handleLogout() {
 
 
 
-// Function To display user
+function displayLoader(show = true) {
+    const loader = document.getElementById("loaders");
+    if (show) {
+        loader.style.display = "block"
+    } else {
+        loader.style.display = "none"
+    }
+}
 
